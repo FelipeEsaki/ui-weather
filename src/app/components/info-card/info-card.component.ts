@@ -1,13 +1,13 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Observable, Subject, take, takeUntil, tap } from 'rxjs';
-import { WeatherService } from '../../services/weather.service';
 import { CapitalizePipe } from '../../../shared/pipes/capitalize.pipe';
 import { DatePipe, DecimalPipe, NgTemplateOutlet, SlicePipe, NgClass, NgStyle } from '@angular/common';
 import { FavoriteService } from '../../services/favorite/favorite.service';
 import { AuthService } from '../../services/auth/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { WeatherResponseDto } from '../../dtos/weather.dto';
+import { WeatherService } from '../../services/weather/weather.service';
 
 @Component({
   selector: 'app-info-card',
@@ -37,6 +37,7 @@ export class InfoCardComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.is_logged = this._authService.isLoggedIn()
 
+    // verifica se está logado
     this._authService.isLoggedIn$
       .pipe(takeUntil(this._destroy$))
       .subscribe({
@@ -136,33 +137,33 @@ export class InfoCardComponent implements OnInit, OnDestroy {
         this._toastr.info('Removido localmente (sem id para remover no servidor).');
       }
 
-    return;
-  }
+      return;
+    }
 
-  this.is_favorite = true;
+    this.is_favorite = true;
 
-  const optimistic = [...favorites, { name: cityName }];
-  localStorage.setItem('favorites', JSON.stringify(optimistic));
+    const optimistic = [...favorites, { name: cityName }];
+    localStorage.setItem('favorites', JSON.stringify(optimistic));
 
-  this._favoriteService.postFavorite(cityName)
-    .pipe(takeUntil(this._destroy$))
-    .subscribe({
-      next: (created) => {
-        const current: Array<{ id?: number; name: string }> =
-          JSON.parse(localStorage.getItem('favorites') || '[]');
+    this._favoriteService.postFavorite(cityName)
+      .pipe(takeUntil(this._destroy$))
+      .subscribe({
+        next: (created) => {
+          const current: Array<{ id?: number; name: string }> =
+            JSON.parse(localStorage.getItem('favorites') || '[]');
 
-        const withId = current.map(f =>
-          f.name.trim().toLowerCase() === normalized ? { ...f, id: created.id } : f
-        );
+          const withId = current.map(f =>
+            f.name.trim().toLowerCase() === normalized ? { ...f, id: created.id } : f
+          );
 
-        localStorage.setItem('favorites', JSON.stringify(withId));
-        this._toastr.success('Adicionado aos favoritos');
-      },
-      error: () => {
-        localStorage.setItem('favorites', JSON.stringify(favorites));
-        this.is_favorite = false;
-        this._toastr.error('Não foi possível favoritar');
-      }
+          localStorage.setItem('favorites', JSON.stringify(withId));
+          this._toastr.success('Adicionado aos favoritos');
+        },
+        error: () => {
+          localStorage.setItem('favorites', JSON.stringify(favorites));
+          this.is_favorite = false;
+          this._toastr.error('Não foi possível favoritar');
+        }
     });
   }
 
@@ -178,6 +179,8 @@ export class InfoCardComponent implements OnInit, OnDestroy {
     const updated = favorites.filter(f => f.id !== id);
     localStorage.setItem('favorites', JSON.stringify(updated));
 
+    const oldFavorites = [...favorites];
+
     this._favoriteService.deleteFavorite(id)
       .pipe(takeUntil(this._destroy$))
       .subscribe({
@@ -185,7 +188,8 @@ export class InfoCardComponent implements OnInit, OnDestroy {
           this._toastr.success('Removido dos favoritos');
         },
         error: () => {
-          localStorage.setItem('favorites', JSON.stringify(favorites));
+          localStorage.setItem('favorites', JSON.stringify(oldFavorites));
+          favorites.splice(0, favorites.length, ...oldFavorites);
           this._toastr.error('Erro ao remover favorito');
         }
       });

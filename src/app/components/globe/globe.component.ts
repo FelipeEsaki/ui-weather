@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import Globe from 'globe.gl';
-import { WeatherService } from '../../services/weather.service';
 import { Subject, takeUntil } from 'rxjs';
+import { WeatherService } from '../../services/weather/weather.service';
 
 type LatLng = { lat: number; lng: number };
 
@@ -17,8 +17,7 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
   private ro?: ResizeObserver;
   private intervalId?: number;
 
-  weather$: any;
-  private readonly destroy$ = new Subject();
+  private readonly _destroy$ = new Subject<void>();
 
   constructor(
    private zone: NgZone,
@@ -27,11 +26,15 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this._weatherService.weather$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this._destroy$))
       .subscribe({
         next: (res) => {
-          this.weather$ = res?.current?.coords
-            this.flyTo(res?.current?.coords.lat, res?.current?.coords.lon);
+          const { lat, lon } = res?.current?.coords ?? {};
+
+          if (lat == null || lon == null) return;
+
+          // move o globo para as coordenadas passadas
+          this.flyTo(lat, lon);
         }
       })
 
@@ -50,7 +53,7 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
 
       // configura blob
       this.globe
-        .htmlElementsData([]) // começa vazio
+        .htmlElementsData([])
         .htmlLat('lat')
         .htmlLng('lng')
         .htmlElement(() => {
@@ -74,8 +77,8 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.ro?.disconnect();
     if (this.intervalId) window.clearInterval(this.intervalId);
-    this.destroy$.next(null)
-    this.destroy$.complete()
+    this._destroy$.next()
+    this._destroy$.complete()
   }
 
   flyTo(lat: number, lng: number): void {

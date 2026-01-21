@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthModalComponent } from '../auth-modal/auth-modal.component';
 import { CommonModule } from '@angular/common';
+import { FavoriteCityDto } from '../../dtos/favorite-city.dto';
 
 @Component({
   selector: 'app-favorites-modal',
@@ -10,7 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './favorites-modal.component.scss'
 })
 export class FavoritesModalComponent implements OnInit {
-  favorites: FavoriteCity[] = [];
+  favorites: FavoriteCityDto[] = [];
 
   @Output() spencialCity = new EventEmitter<string>();
   @Output() cityName = new EventEmitter<string>();
@@ -26,7 +27,7 @@ export class FavoritesModalComponent implements OnInit {
     this.cityName.emit(cityName);
   }
 
-  setSpecialFavorite(favorite: FavoriteCity): void {
+  setSpecialFavorite(favorite: FavoriteCityDto): void {
     const current = this.getSpecialId();
 
     if (current === favorite.id) {
@@ -39,11 +40,11 @@ export class FavoritesModalComponent implements OnInit {
     this.spencialCity.emit(favorite.name);
   }
 
-  isSpecial(favorite: FavoriteCity): boolean {
+  isSpecial(favorite: FavoriteCityDto): boolean {
     return this.getSpecialId() === favorite.id;
   }
 
-  private readFavorites(): FavoriteCity[] {
+  private readFavorites(): FavoriteCityDto[] {
     return JSON.parse(localStorage.getItem(this.FAVORITES_KEY) || '[]');
   }
 
@@ -55,8 +56,3 @@ export class FavoritesModalComponent implements OnInit {
     return Number.isFinite(id) ? id : null;
   }
 }
-
-type FavoriteCity = {
-  id: number;
-  name: string;
-};

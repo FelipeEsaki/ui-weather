@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { ILoadingService } from '../../interfaces/loading.service.interface';
 
 @Injectable({
   providedIn: 'root'
 })
-export class LoadingService {
+export class LoadingService implements ILoadingService {
 
   constructor() { }
 

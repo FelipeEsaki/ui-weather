@@ -2,20 +2,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
-
-export interface FavoriteCreateRequestDto {
-  name: string;
-}
-
-export interface FavoriteCityDto {
-  id: number;
-  name: string;
-}
+import { FavoriteCityDto, FavoriteCreateRequestDto } from '../../dtos/favorite-city.dto';
+import { IFavoriteService } from '../../interfaces/favorite.service.interface';
 
 @Injectable({
   providedIn: 'root'
 })
-export class FavoriteService {
+export class FavoriteService implements IFavoriteService {
   private readonly baseUrl = 'http://localhost:5204/favorites';
 
     constructor(

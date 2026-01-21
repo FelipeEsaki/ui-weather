@@ -8,6 +8,7 @@ export class WeatherCurrentDto {
   dt!: number;
   main: WeatherMainDto = new WeatherMainDto;
   weather: WeatherWeatherDto = new WeatherWeatherDto;
+  coords: WeatherCoordsDto = new WeatherCoordsDto;
 }
 
 export class WeatherMainDto {
@@ -30,4 +31,9 @@ export class WeatherForecastDayDto {
   tempMin!: number;
   tempMax!: number;
   humidity!: number;
+}
+
+export class WeatherCoordsDto {
+  lat!: number;
+  lon!: number
 }

@@ -13,7 +13,7 @@ import { InfoCardComponent } from './components/info-card/info-card.component';
 import { FavoritesModalComponent } from './components/favorites-modal/favorites-modal.component';
 import { AuthModalComponent } from './components/auth-modal/auth-modal.component';
 
-import { WeatherService } from './services/weather.service';
+import { WeatherService } from './services/weather/weather.service';
 import { LoadingService } from './services/loading/loading.service';
 import { AuthService } from './services/auth/auth.service';
 import { FavoriteService } from './services/favorite/favorite.service';
