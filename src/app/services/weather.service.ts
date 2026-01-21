@@ -17,12 +17,14 @@ export class WeatherService {
   getByCity(city: string): Observable<any> {
     return this._http.get<any>(`${this.baseUrl}/city`, {
       params: { city }
-    }).pipe(tap((res) => this._weatherSubject.next(res)))
+    })
+    .pipe(tap((res) => this._weatherSubject.next(res)))
   }
 
   getByCoords(lat: number, lon: number): Observable<any> {
-    return this._http
-      .get<any>(`${this.baseUrl}/coords`, { params: { lat, lon } })
-      .pipe(tap((response) => this._weatherSubject.next(response)));
+    return this._http.get<any>(`${this.baseUrl}/coords`, { 
+        params: { lat, lon } 
+      })
+      .pipe(tap((res) => this._weatherSubject.next(res)));
   }
 }

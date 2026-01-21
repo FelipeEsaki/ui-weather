@@ -31,7 +31,7 @@ export class GlobeComponent implements AfterViewInit, OnDestroy {
       .subscribe({
         next: (res) => {
           this.weather$ = res?.current?.coords
-          this.flyTo(res?.current?.coords.lat, res?.current?.coords.lon);
+            this.flyTo(res?.current?.coords.lat, res?.current?.coords.lon);
         }
       })
 
