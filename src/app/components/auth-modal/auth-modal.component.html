@@ -1,0 +1,16 @@
+<form class="form" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>{{ mode === 'register' ? 'Criar conta' : 'Fazer login' }}</h3>
+
+  <div class="form-inputs">
+    <input formControlName="email" type="email" placeholder="Email" />
+    <input formControlName="password" type="password" placeholder="Senha" />
+  </div>
+
+  <button type="button" (click)="toggleMode()" class="form-login-btn" [disabled]="loading">
+    {{ mode === 'register' ? 'Já tenho conta - Fazer Login' : 'Não tenho conta - Criar conta' }}
+  </button>
+
+  <button type="submit" class="form-register-btn" [disabled]="form.invalid || loading">
+    {{ loading ? 'Carregando...' : (mode === 'register' ? 'Registrar' : 'Entrar') }}
+  </button>
+</form>

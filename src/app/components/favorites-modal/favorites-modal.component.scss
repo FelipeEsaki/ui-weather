@@ -1,0 +1,56 @@
+@use '../../mixins/mixins' as *;
+
+.favorites-modal {
+    @include glass;
+    width: 300px;
+    height: auto;
+    padding: 20px;
+    color: #fff;
+    position: absolute;
+    z-index: 999;
+    left: 0;
+    top: 50px;
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2px;
+
+            .action {
+                @include glass;
+                padding: 2px;
+                border-radius: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+
+                &:active {
+                    transform: translate(2px, 2px);
+                }
+            }
+
+            .favorite-city {
+                @include glass;
+                width: 100%;
+                color: #fff;
+                padding: 7px 10px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
+                cursor: pointer;
+
+                &:active {
+                    transform: translate(2px, 2px);
+                }
+            }
+        }
+    }
+}

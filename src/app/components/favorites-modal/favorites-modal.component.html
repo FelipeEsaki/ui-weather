@@ -1,0 +1,21 @@
+<section class="favorites-modal">
+  @if (favorites.length) {
+    <ul>
+      @for (favorite of favorites; track favorite.id) {
+        <li>
+          <button (click)="setSpecialFavorite(favorite)" class="action">
+            <mat-icon [ngStyle]="{ color: isSpecial(favorite) ? 'gold' : 'white' }">
+              star_rate
+            </mat-icon>
+          </button>
+
+          <button [ngStyle]="{ color: isSpecial(favorite) ? 'gold' : 'white' }" (click)="getFavoriteCityWeather(favorite.name)" class="favorite-city">
+            {{ favorite.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Nenhum favorito</p>
+  }
+</section>

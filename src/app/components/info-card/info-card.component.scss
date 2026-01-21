@@ -1,0 +1,174 @@
+@use '../../mixins/mixins' as *;
+
+.card {
+    width: 500px;
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+
+    &-location {
+        @include glass();
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 18px 0;
+
+        .favorite {
+            @include glass();
+            padding: 7px;
+            border-radius: 100%;
+            display: flex;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+
+            &:active {
+                transform: translate(2px, 2px);
+            }
+        }
+
+        .city {
+            max-width: 40%;
+            font-size: 1.5rem;
+            font-weight: 200;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        &-date {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+
+            :first-child{
+                font-weight: 200
+            }
+            
+            :nth-child(2) {
+                font-size: .7rem;
+                font-weight: 100
+            }
+
+            .day-pt {
+                font-size: 1rem;
+            }
+        }
+    }
+
+    &-weather {
+        @include glass();
+        display: flex;
+        width: 100%;
+        align-items: center;
+        padding: 30px 0;
+        justify-content: space-around;
+
+        &-temp {
+            display: flex;
+            flex-direction: column;
+
+            .temp {
+                font-size: 2rem;
+                font-weight: 600;
+            }
+
+            .description {
+                font-size: 1rem;
+                font-weight: 200;
+            }
+        }
+    }
+
+    &-main {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        &-minmax {
+            @include glass();
+            height: 60px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 300;
+            gap: 10px
+        }
+
+        &-umidity {
+            @include glass();
+            height: 60px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+    }
+
+    &-forecast {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        list-style: none;
+        gap: 3px;
+        
+        .card-forecast-btn {
+            @include glass();
+            padding: 5px 0;
+            flex: 1;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+
+            &:active {
+                transform: translate(2px, 2px);
+            }
+
+            .day {
+                font-size: 1rem;
+                font-weight: 200;
+            }
+
+            .forecast-temp {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+.card-forecast-btn.selected {
+  border: 2px solid #fff;
+  transform: scale(1.05);
+  opacity: .8;
+}
+
+.card-forecast-btn {
+    opacity: 1;
+    transition: 0.2s;
+}
+
+.icon {
+    width: 100px;
+}
+
+.icon-forecast {
+    width: 60px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        width: 350px;
+    }
+}

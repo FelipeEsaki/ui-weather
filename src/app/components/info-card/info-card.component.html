@@ -1,0 +1,73 @@
+<section class="card">
+    <div class="card-location">
+        <button (click)="toggleFavorite(weather?.current?.name ?? '')" class="favorite">
+            <mat-icon
+                [ngStyle]="{ color: is_favorite ? 'red' : 'white' }"
+            >favorite</mat-icon>
+        </button>
+        <span class="city">{{ weather?.current?.name  }}</span>
+        <div class="card-location-date">
+            <span>{{ date | date:'dd/MM/yyyy' }}</span>
+        </div>
+    </div>
+
+    <div class="card-weather">
+        <div class="card-weather-temp">
+            <h2 class="temp">{{ weather?.current?.main?.temp | number:'1.0-0' }} °C</h2>
+            <span class="description">{{ weather?.current?.weather?.description | capitalize}}</span>
+        </div>
+        <img
+            [src]="'https://openweathermap.org/img/wn/' + weather?.current?.weather?.icon  + '@2x.png'"
+            alt="weather icon"
+            class="icon"
+        />
+    </div>
+
+    <div class="card-main">
+        <div class="card-main-minmax">
+            <mat-icon>arrow_drop_up</mat-icon>
+            {{ weather?.current?.main?.temp_min | number:'1.0-0' }} 
+            <mat-icon>arrow_drop_down</mat-icon>
+            {{ weather?.current?.main?.temp_max | number:'1.0-0' }} °C
+        </div>
+        <div class="card-main-umidity">
+            <mat-icon>water_drop</mat-icon>
+            <span>{{ weather?.current?.main?.humidity }}%</span>
+        </div>
+    </div>
+
+    <div class="card-forecast">
+
+        <button (click)="changeDay.emit(false)" class="card-forecast-btn" [ngClass]="{ selected: selectedDay === false }">
+            <span class="day">Hoje</span>
+
+            <span class="forecast-temp">
+            {{ weatherToday?.current?.main?.temp | number:'1.0-0' }} °C
+            </span>
+
+            <img
+            [src]="'https://openweathermap.org/img/wn/' + weatherToday?.current?.weather?.icon + '@2x.png'"
+            alt="weather icon"
+            class="icon-forecast"
+            />
+        </button>
+
+       @for (item of (weather?.forecast ?? []); track (item?.dt ?? $index); let index = $index) {
+            <button (click)="changeDay.emit(index)" class="card-forecast-btn"  [ngClass]="{ selected: selectedDay === index }">
+                <span class="day">
+                    {{ getWeekDayPt(item.dt) }}
+                </span>
+
+                <span class="forecast-temp">
+                {{ item.temp | number:'1.0-0' }} °C
+                </span>
+
+                <img
+                [src]="'https://openweathermap.org/img/wn/' + item.icon + '@2x.png'"
+                alt="weather icon"
+                class="icon-forecast"
+                />
+            </button>
+            }
+    </div>
+</section>
